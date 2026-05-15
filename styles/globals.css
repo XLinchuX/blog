@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-950 text-gray-100 antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent-400/30 text-white;
+  }
+}
+
+/* Page background: each page applies a class like .bg-home, .bg-posts, .bg-about */
+.page-bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Surface overlay for content readability */
+.surface {
+  @apply bg-gray-950/85 backdrop-blur-sm rounded-2xl p-6 sm:p-8;
+}
+
+/* Reading progress bar at the bottom of the viewport */
+.progress-bar {
+  @apply fixed bottom-0 left-0 h-[3px] z-[100];
+  background: linear-gradient(to right, #60a5fa, #a78bfa);
+  transition: width 150ms ease-out;
+}
+
+/* Smooth scroll for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accent link style */
+a.accent-link {
+  @apply text-accent-400 hover:text-accent-500 transition-colors;
+}
