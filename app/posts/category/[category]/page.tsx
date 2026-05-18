@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageBackground from "@/components/ui/PageBackground";
-import PostList from "@/components/posts/PostList";
-import PostPagination from "@/components/posts/PostPagination";
+import InfinitePostList from "@/components/posts/InfinitePostList";
 import { getPostsByCategory, getAllCategories } from "@/lib/posts";
 
 export async function generateStaticParams() {
@@ -21,19 +20,13 @@ export async function generateMetadata({
 
 export default async function CategoryPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ category: string }>;
-  searchParams: Promise<{ page?: string }>;
 }) {
-  const [{ category }, sp] = [await params, await searchParams];
-  const page = Math.max(1, parseInt(sp.page ?? "1", 10) || 1);
-  const { posts, totalPages, currentPage } = await getPostsByCategory(
-    category,
-    page
-  );
+  const { category } = await params;
+  const { posts, totalPages } = await getPostsByCategory(category, 1);
 
-  if (posts.length === 0 && page === 1) notFound();
+  if (posts.length === 0) notFound();
 
   return (
     <PageBackground bgImage="posts.jpg" className="py-12">
@@ -42,11 +35,12 @@ export default async function CategoryPage({
           <h1 className="text-3xl font-bold mb-8">
             分类: <span className="text-accent-400">{category}</span>
           </h1>
-          <PostList posts={posts} />
-          <PostPagination
-            currentPage={currentPage}
+          <InfinitePostList
+            initialPosts={posts}
+            initialPage={1}
             totalPages={totalPages}
-            basePath={`/posts/category/${encodeURIComponent(category.toLowerCase())}`}
+            filterKey="category"
+            filterValue={category}
           />
         </div>
       </div>

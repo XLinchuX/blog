@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageBackground from "@/components/ui/PageBackground";
-import PostList from "@/components/posts/PostList";
-import PostPagination from "@/components/posts/PostPagination";
+import InfinitePostList from "@/components/posts/InfinitePostList";
 import { getPostsByTag, getAllTags } from "@/lib/posts";
 
 export async function generateStaticParams() {
@@ -21,16 +20,13 @@ export async function generateMetadata({
 
 export default async function TagPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ tag: string }>;
-  searchParams: Promise<{ page?: string }>;
 }) {
-  const [{ tag }, sp] = [await params, await searchParams];
-  const page = Math.max(1, parseInt(sp.page ?? "1", 10) || 1);
-  const { posts, totalPages, currentPage } = await getPostsByTag(tag, page);
+  const { tag } = await params;
+  const { posts, totalPages } = await getPostsByTag(tag, 1);
 
-  if (posts.length === 0 && page === 1) notFound();
+  if (posts.length === 0) notFound();
 
   return (
     <PageBackground bgImage="posts.jpg" className="py-12">
@@ -39,11 +35,12 @@ export default async function TagPage({
           <h1 className="text-3xl font-bold mb-8">
             标签: <span className="text-accent-400">{tag}</span>
           </h1>
-          <PostList posts={posts} />
-          <PostPagination
-            currentPage={currentPage}
+          <InfinitePostList
+            initialPosts={posts}
+            initialPage={1}
             totalPages={totalPages}
-            basePath={`/posts/tag/${encodeURIComponent(tag.toLowerCase())}`}
+            filterKey="tag"
+            filterValue={tag}
           />
         </div>
       </div>

@@ -49,8 +49,11 @@ export default async function PostPage({
     <PageBackground bgImage="posts.jpg" className="py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex gap-10">
-          {/* Left: article */}
-          <div className="flex-1 min-w-0 max-w-3xl mx-auto lg:mx-0">
+          {/* Left spacer — balances TOC width, desktop only */}
+          <div className="hidden lg:block w-56 shrink-0" />
+
+          {/* Center: article */}
+          <div className="flex-1 min-w-0 max-w-3xl">
             <div className="surface">
               <article>
                 <header className="mb-8">

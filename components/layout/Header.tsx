@@ -18,12 +18,19 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-gray-950/90 backdrop-blur border-b border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="text-xl font-bold tracking-tight">
+          <Link
+            href="/"
+            className="fixed top-0 left-6 z-[110] flex items-center h-16 text-xl font-bold tracking-tight"
+            style={{ lineHeight: "4rem" }}
+          >
             Linchu&apos;s Blog
           </Link>
 
+          {/* Spacer so nav items don't overlap the fixed logo */}
+          <div className="w-40" />
+
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-6 ml-auto">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
