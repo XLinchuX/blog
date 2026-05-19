@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "npm run build:search && next dev",
+    "dev": "npm run build:search && next dev -p 0",
     "build": "npm run build:search && next build",
     "build:search": "npx tsx scripts/generate-search-data.ts",
     "start": "next start",

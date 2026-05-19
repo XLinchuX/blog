@@ -7,10 +7,9 @@ export default function ReadingProgress() {
   const [progress, setProgress] = useState(0);
   const pathname = usePathname();
 
-  // Home page has its own PageProgressFooter
-  if (pathname === "/") return null;
-
   useEffect(() => {
+    // Home page has its own PageProgressFooter
+    if (pathname === "/") return;
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -18,7 +17,9 @@ export default function ReadingProgress() {
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
+
+  if (pathname === "/") return null;
 
   return (
     <div
