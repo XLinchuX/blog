@@ -57,3 +57,19 @@ a.accent-link {
 .animate-fade-in-up {
   animation: fade-in-up 0.5s ease-out both;
 }
+
+/* ── Page flip system ── */
+.page-flip-stage {
+  height: calc(100vh - 4rem); /* viewport minus sticky header */
+  position: relative;
+  overflow: hidden;
+}
+
+.page-flip-stage ::-webkit-scrollbar {
+  width: 5px;
+}
+
+.page-flip-stage ::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 3px;
+}

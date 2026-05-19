@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+
 import BackToTop from "@/components/ui/BackToTop";
 import ReadingProgress from "@/components/ui/ReadingProgress";
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from "@/lib/constants";
@@ -57,7 +57,7 @@ export default function RootLayout({
         >
           <Header />
           <main className="flex flex-col flex-1">{children}</main>
-          <Footer />
+
           <BackToTop />
           <ReadingProgress />
         </ThemeProvider>

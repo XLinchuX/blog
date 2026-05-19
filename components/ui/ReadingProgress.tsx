@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export default function ReadingProgress() {
   const [progress, setProgress] = useState(0);
+  const pathname = usePathname();
+
+  // Home page has its own PageProgressFooter
+  if (pathname === "/") return null;
 
   useEffect(() => {
     const handleScroll = () => {
